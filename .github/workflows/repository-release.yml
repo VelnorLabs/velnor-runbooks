@@ -1,0 +1,38 @@
+name: Repository release
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.release/**', '.github/workflows/repository-release.yml']
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Validate only, or publish a reviewed repository version
+        type: choice
+        options: [validate, publish]
+        default: validate
+        required: true
+      release_pr:
+        description: Merged release-lock PR number (publish only)
+        type: number
+        default: 0
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' || inputs.operation == 'validate'
+    uses: VelnorLabs/.github/.github/workflows/_repository-release.yml@35603aa38855be48a52e134553b6f31be5967f22
+    with:
+      controller_sha: 35603aa38855be48a52e134553b6f31be5967f22
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'publish' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: read
+      pull-requests: read
+    uses: VelnorLabs/.github/.github/workflows/_repository-release.yml@35603aa38855be48a52e134553b6f31be5967f22
+    with:
+      controller_sha: 35603aa38855be48a52e134553b6f31be5967f22
+      publish: true
+      release_pr: ${{ inputs.release_pr }}
+    secrets:
+      RELEASE_GOVERNANCE_READ_TOKEN: ${{ secrets.RELEASE_GOVERNANCE_READ_TOKEN }}

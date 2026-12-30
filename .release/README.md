@@ -1,0 +1,1 @@
+Propose one reviewed release-lock.json here after successful validation on the exact main source. See the pinned controller release schema. Publication requires an independent approval, immutable releases, manual dispatch and explicit repository enablement. No Production credentials are granted.
