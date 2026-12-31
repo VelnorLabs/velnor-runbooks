@@ -1,0 +1,28 @@
+{
+  "artifacts": [],
+  "change_summary": "Version the runbook sources and record successful documentation and Pages checks.",
+  "development": {
+    "evidence": [
+      "https://github.com/VelnorLabs/velnor-runbooks/actions/runs/52804070548"
+    ],
+    "limitations": [
+      "Only the runbook source is versioned. Markdown checks and Pages deployment passed. Review procedures against the intended environment before use."
+    ],
+    "validated": true
+  },
+  "native_versions": {},
+  "repository": "VelnorLabs/velnor-runbooks",
+  "schema_version": 1,
+  "source_sha": "fcf16e7ed350967e1922edaf9b26a35db02aec0f",
+  "validation_runs": [
+    {
+      "required_jobs": [
+        "Markdownlint",
+        "Deploy GitHub Pages"
+      ],
+      "run_id": 52804070548,
+      "workflow": ".github/workflows/ci.yml"
+    }
+  ],
+  "version": "1.0.0"
+}
